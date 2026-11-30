@@ -13,9 +13,9 @@ import static org.junit.jupiter.api.Assertions.*;
 class AppConfigTest {
 
     @Test
-    @DisplayName("Успешная загрузка параметров из application.yml")
+    @DisplayName("Успешная загрузка параметров из application.yaml")
     void shouldLoadConfigFromYaml() {
-        AppConfig config = AppConfig.loadFromResource("application.yml");
+        AppConfig config = AppConfig.loadFromResource("application.yaml");
 
         assertAll(
             () -> assertNotNull(config),
