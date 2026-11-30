@@ -1,0 +1,6 @@
+app:
+  base-url: "clck.ru/"
+  code-length: 6
+  default-ttl-seconds: 86400
+  cleanup-interval-seconds: 10
+  default-max-clicks: 10

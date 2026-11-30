@@ -1,0 +1,36 @@
+name: URL Shortener CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-test-lint:
+    name: Сборка, тестирование и проверка стиля кода
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v5
+
+      - name: Установка JDK 21 и кэширование зависимостей Maven
+        uses: actions/setup-java@v5
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+
+      - name: Проверка форматирования кода (Spotless)
+        run: mvn -B spotless:check
+
+      - name: Сборка проекта и запуск модульных и интеграционных тестов
+        run: mvn -B clean package
+
+      - name: Сохранение исполняемого JAR-артефакта
+        uses: actions/upload-artifact@v6
+        with:
+          name: url-shortener-jar
+          path: target/url-shortener-*.jar
+          retention-days: 7
