@@ -3,7 +3,6 @@ package ru.my.corp.shortener;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import ru.my.corp.shortener.config.AppConfig;
-import ru.my.corp.shortener.service.impl.Base62CodeGenerator;
 
 import static org.junit.jupiter.api.Assertions.*;
 
